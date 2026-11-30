@@ -10,7 +10,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "gomodel";
-  version = "0.2.5";
+  version = "0.2.7";
 
   __structuredAttrs = true;
 
@@ -18,13 +18,13 @@ buildGo127Module (finalAttrs: {
     owner = "ENTERPILOT";
     repo = "GoModel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G2mksGSEBXcWV5+z8eUwDG8e897C6MJ6gy+CpJyR/DQ=";
+    hash = "sha256-IqKrkbJPb+ZrEdGIbYCd4wiqZl4ns3wDbXHPef/sYKk=";
   };
 
-  vendorHash = "sha256-sq1n7g/1/TJiEn+JDFaFx91LYe07bZ6Wg2T7srzgFDo=";
+  vendorHash = "sha256-MciPPp8lkdXgmP3r1kCGLFMj5hvZ3jR0CeDVn8UJF28=";
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/web/dashboard";
-    hash = "sha256-w/Q0PQeX3HmbRRZi3uT5slPVmY/H5Y1nVOeYtgCpRVE=";
+    hash = "sha256-0QENRjjf3NQTIqfh8Q4oBO9bktjixdKyBNN/w7zfteo=";
   };
 
   # paraglide-js plugins are resolved via `./node_modules/...` paths in
