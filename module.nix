@@ -45,13 +45,10 @@ in
       default = { };
       example = lib.literalExpression ''
         {
-          providers = [
-            {
-              name = "openai";
-              type = "openai";
-              api_key = "<your-api-key>";
-            }
-          ];
+          providers.openai = {
+            type = "openai";
+            api_key = "\''${OPENAI_API_KEY}";
+          };
         }
       '';
       description = ''
