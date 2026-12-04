@@ -8,9 +8,12 @@
   nix-update-script,
 }:
 
+# go.mod requires Go 1.27.4, which matches the toolchain shipped in nixpkgs
+# (go_1_27). No go.mod patching is needed; bump buildGoModule instead when
+# upstream requires a newer Go.
 buildGo127Module (finalAttrs: {
   pname = "gomodel";
-  version = "0.2.7";
+  version = "0.2.10";
 
   __structuredAttrs = true;
 
@@ -18,13 +21,13 @@ buildGo127Module (finalAttrs: {
     owner = "ENTERPILOT";
     repo = "GoModel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IqKrkbJPb+ZrEdGIbYCd4wiqZl4ns3wDbXHPef/sYKk=";
+    hash = "sha256-lrc2XmOY4cZAjv+3twjmlFyI/UGZP350FumH7UzGd8Y=";
   };
 
-  vendorHash = "sha256-MciPPp8lkdXgmP3r1kCGLFMj5hvZ3jR0CeDVn8UJF28=";
+  vendorHash = "sha256-N6FAwNSawd4yIV7ncLaokx2c+EW/9utZH1LsZVS11GU=";
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/web/dashboard";
-    hash = "sha256-0QENRjjf3NQTIqfh8Q4oBO9bktjixdKyBNN/w7zfteo=";
+    hash = "sha256-O/ryzCXNhtMrLrzWFRdF0TThV4nDpo3L8DrRWTzDCsY=";
   };
 
   # paraglide-js plugins are resolved via `./node_modules/...` paths in
@@ -45,13 +48,6 @@ buildGo127Module (finalAttrs: {
 
   # Tests require network services (Redis, Postgres, etc.)
   doCheck = false;
-
-  # nixpkgs has Go 1.27.3; go.mod requires 1.27.4 (a patch release with no
-  # new language features). Lower the directive to match the available
-  # toolchain. `go mod tidy` later will restore the real value.
-  prePatch = ''
-    sed -i -E 's/^go 1\.27\.[0-9]+$/go 1.27.3/' go.mod
-  '';
 
   preBuild = ''
     npm --prefix="$npmRoot" run build

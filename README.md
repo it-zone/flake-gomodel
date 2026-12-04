@@ -18,7 +18,7 @@ Supported systems: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-da
 
 ## Package
 
-The package builds GoModel `v0.2.7` from upstream with:
+The package builds GoModel `v0.2.10` from upstream with:
 
 - Go module build (`buildGo127Module`)
 - vendored Go and npm dependencies
@@ -59,13 +59,13 @@ nix run .#
             environmentFiles = [ "/run/secrets/gomodel.env" ];
 
             settings = {
-              providers = [
-                {
-                  name = "openai";
-                  type = "openai";
-                  api_key = "$OPENAI_API_KEY";
-                }
-              ];
+              # `providers` is a map of provider name to provider settings.
+              providers.openai = {
+                type = "openai";
+                # GoModel expands `${VAR}` from the environment; the backslash
+                # only escapes Nix interpolation.
+                api_key = "\${OPENAI_API_KEY}";
+              };
             };
           };
         })
