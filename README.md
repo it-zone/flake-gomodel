@@ -14,7 +14,7 @@ This repository packages GoModel and provides a NixOS module for running it as a
 | `nixosModules.gomodel` | NixOS module for `services.gomodel` (also sets the default package from this flake). |
 | `nixosModules.default` | Alias of `nixosModules.gomodel`. |
 
-Supported systems: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin`.
+Supported systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
 
 ## Package
 
