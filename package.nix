@@ -13,7 +13,7 @@
 # upstream requires a newer Go.
 buildGo127Module (finalAttrs: {
   pname = "gomodel";
-  version = "0.2.10";
+  version = "0.2.11";
 
   __structuredAttrs = true;
 
@@ -21,7 +21,7 @@ buildGo127Module (finalAttrs: {
     owner = "ENTERPILOT";
     repo = "GoModel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lrc2XmOY4cZAjv+3twjmlFyI/UGZP350FumH7UzGd8Y=";
+    hash = "sha256-1oRlqEsMr7cund2+IQatVPOoS3r742DGMDXgrvn6j7g=";
   };
 
   vendorHash = "sha256-N6FAwNSawd4yIV7ncLaokx2c+EW/9utZH1LsZVS11GU=";
